@@ -40,7 +40,13 @@ public class Main {
 		System.out.println(song);
 	}
 	//Test searching by title
-	System.out.println("\nArtist Search:");
+	System.out.println("\nTitle Search:");
+	
+	for (Song song : library.searchByTitle("Iris")) {
+		System.out.println(song);
+	}
+	//Test searching by artist
+	System.out.println("\nArtist Search: ");
 	
 	for (Song song : library.searchByArtist("Billie")) {
 		System.out.println(song);
