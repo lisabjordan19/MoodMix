@@ -5,14 +5,17 @@ public class Main {
 	public static void main(String[] args) {
 		SongLibrary library = new SongLibrary();
 		
-		library.addSong(new Song("Iris", "The Goo Goo Dolls", "Rock", "Sad"));
+		//Import songs from file
+		FileIO.loadSongs("songs.txt", library);
+	
+		//Create and load recommendation library
+		SongLibrary recommendationLibrary = new SongLibrary();
 		
-		library.addSong(new Song("360", "Charli xcx", "Pop", "Energetic"));
+		FileIO.loadSongs("recommendations.txt", recommendationLibrary);
 		
-		library.addSong(new Song("Wildflower", "Billie Eilish", "Pop", "Sad"));
-		
-		library.addSong(new Song("Good days", "SZA", "R&B", "Chill"));
-		
+		//Create recommendation engine
+		RecommendationEngine engine = new RecommendationEngine(library, recommendationLibrary);
+
 	//Display all songs
 		System.out.println("All Songs:");
 		library.displaySongs();
@@ -51,5 +54,43 @@ public class Main {
 	for (Song song : library.searchByArtist("Billie")) {
 		System.out.println(song);
 	}
+	//Test recommendations by mood
+	System.out.println("\nRecommended Sad Songs:");
+	
+	for (Song song : engine.recommendByMood("Sad")) {
+		System.out.println(song);
+	}
+	//Test recommendations by genre
+	System.out.println("\nRecommended R&B Songs:");
+	
+	for (Song song : engine.recommendByGenre("R&B")) {
+		System.out.println(song);
+	}
+	//Test recommendations by mood and genre
+	System.out.println("\nRecommended Happy Pop Songs:");
+	
+	for (Song song : engine.recommendByMoodAndGenre("Happy", "Pop")) {
+		System.out.println(song);
+	}
+	//Test playlist creation
+	System.out.println("\nPersonalized Playlist:");
+	
+	Playlist sadPlaylist = new Playlist("Heartbreak Mix");
+	
+	sadPlaylist.addSongs(library.filterByMood("Sad"));
+	
+	sadPlaylist.displayPlaylist();
+	
+	//Test mood and genre playlist
+	System.out.println("\nMood and Genre Playlist:");
+	
+	Playlist popPlaylist = new Playlist("Sad Pop Mix");
+	
+	popPlaylist.addSongs(library.filterByMoodAndGenre("Sad", "Pop"));
+	
+	popPlaylist.displayPlaylist();
+	
+	//Test playlist exporting
+	FileIO.exportPlaylist("HeartbreakMix.txt", sadPlaylist);
 }
 }
