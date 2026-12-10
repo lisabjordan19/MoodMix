@@ -31,6 +31,7 @@ public class MoodMixGui extends JFrame {
 	private JButton editMoodButton;
 	private JButton rateSongButton;
 	private JButton editAlbumButton;
+	private JButton suggestMoodButton;
 		
 	//Constructor
 	public MoodMixGui() {
@@ -277,6 +278,7 @@ public class MoodMixGui extends JFrame {
 		editMoodButton = new JButton("Edit Mood");
 		rateSongButton = new JButton("Rate Song");
 		editAlbumButton = new JButton("Edit Album");
+		suggestMoodButton = new JButton("Suggest Mood");
 		
 		//Style buttons
 		JButton[] buttons = {
@@ -288,7 +290,8 @@ public class MoodMixGui extends JFrame {
 				exportButton,
 				editMoodButton,
 				rateSongButton,
-				editAlbumButton
+				editAlbumButton,
+				suggestMoodButton
 		};
 		for (JButton button : buttons) {
 			button.setBackground(new Color(100,80,140));
@@ -300,6 +303,9 @@ public class MoodMixGui extends JFrame {
 			buttonPanel.add(button);
 		}
 		add(buttonPanel, BorderLayout.SOUTH);
+		
+		suggestMoodButton.addActionListener(e -> suggestMood());
+		
 	//My library button action
 	libraryButton.addActionListener(e -> {
 		sectionLabel.setText("My Library");
@@ -431,7 +437,7 @@ public class MoodMixGui extends JFrame {
 			
 			File selectedFile = fileChooser.getSelectedFile();
 			
-			FileIO.loadSongs(selectedFile.getAbsolutePath(), library);
+			FileIO.loadSongs(selectedFile.getAbsolutePath(), library, true);
 			
 			FileIO.saveSongs("songs.txt", library);
 			
@@ -614,7 +620,61 @@ public class MoodMixGui extends JFrame {
 		setVisible(true);
 	}
 	
-	
+	private void suggestMood() {
+		 
+		if (!sectionLabel.getText().equals("My Library")) {
+			JOptionPane.showMessageDialog(this, 
+					"Please switch to My Library first.");
+			return;
+		}
+		int selectedRow = songTable.getSelectedRow();
+		
+		if(selectedRow == -1) {
+			JOptionPane.showMessageDialog(this, 
+					"Please select a song first.");
+			return;
+		}
+		
+		int modelRow = songTable.convertRowIndexToModel(selectedRow);
+		
+		String title = tableModel.getValueAt(modelRow, 0).toString();
+		String artist = tableModel.getValueAt(modelRow, 1).toString();
+		
+		for (Song song : library.getSongs()) {
+			
+			if (song.getTitle().equalsIgnoreCase(title) &&
+					song.getArtist().equalsIgnoreCase(artist)) {
+				
+				String suggestedMood = MoodClassifier.classifyMood(song);
+				
+				if (suggestedMood.equals("Unlabeled")) {
+					JOptionPane.showMessageDialog(this,
+							"Unable to determine a mood for this song.");
+					return;
+				}
+				
+				int choice = JOptionPane.showConfirmDialog(this, 
+						"Song: " + song.getTitle() +
+						"\nCurrent Mood: " + song.getMood() +
+						"\nSuggested Mood: " + suggestedMood +
+						"\n\nWould you like to apply this mood?",
+						"Mood Suggestion",
+						JOptionPane.YES_NO_OPTION);
+				
+				if (choice == JOptionPane.YES_OPTION) {
+					
+					song.setMood(suggestedMood);
+					
+					FileIO.saveSongs("songs.txt", library);
+					
+					filterSongs();
+				}
+				return;
+			}
+		}
+		JOptionPane.showMessageDialog(this, 
+				"Please select a song from My Library.");
+	}
 	//Display songs in the table
 	private void updateTable(ArrayList<Song> songs) {
 		tableModel.setRowCount(0);

@@ -10,6 +10,10 @@ public class FileIO {
 
 	//Read songs from a file
 		public static void loadSongs(String fileName, SongLibrary library) {
+			loadSongs(fileName, library, false);
+		}
+		
+		public static void loadSongs(String fileName, SongLibrary library, boolean autoClassify) {
 			try (Scanner input = new Scanner(new File(fileName))){
 				while (input.hasNextLine()) {
 					String line = input.nextLine();
@@ -59,6 +63,16 @@ public class FileIO {
 						if (data.length == 6) {
 							song.setAlbum(data[5].trim());
 						}
+						
+					//Automatically classify unlabeled imported songs
+					if (autoClassify &&
+							(song.getMood().equalsIgnoreCase("Unlabeled") ||
+									song.getMood().trim().isEmpty())) {
+						
+						String suggestedMood = MoodClassifier.classifyMood(song);
+						
+						song.setMood(suggestedMood);
+					}
 						library.addSong(song);
 					} else {
 						System.out.println("Invalid song data: " + line);
