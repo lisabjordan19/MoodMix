@@ -12,11 +12,20 @@ public class SongLibrary {
 	}
 	//Add a song to the library
 	public void addSong(Song song) {
-		if (song != null) {
-			songs.add(song);
-		} else {
-			System.out.println("Invalid song.");
+		
+		for (Song existingSong : songs) {
+			
+			if(existingSong.getTitle().equalsIgnoreCase(song.getTitle())
+					&& existingSong.getArtist().equalsIgnoreCase(song.getArtist())) {
+				
+				System.out.println("Duplicate song skipped: "
+						+ song.getTitle());
+				
+				return;
+			}
 		}
+		
+		songs.add(song);
 	}
 	// Remove  a song from the library
 	public void removeSong(Song song) {

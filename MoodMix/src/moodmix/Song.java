@@ -6,12 +6,17 @@ public class Song {
 	private String artist;
 	private String genre;
 	private String mood;
+	private int rating;
+	private String album;
+	
 	//Default constructor
 	public Song() {
 		title = "";
 		artist = "";
 		genre = "";
 		mood = "";
+	    rating = 0;
+		album = "Unknown";
 	}
 	//Parameterized constructor
 	public Song(String title, String artist, String genre, String mood) {
@@ -19,6 +24,8 @@ public class Song {
 		this.artist = artist;
 		this.genre = genre;
 		this.mood = mood;
+		this.rating = 0;
+		this.album = "Unknown";
 	}
 	// Getters
 	public String getTitle() {
@@ -32,6 +39,12 @@ public class Song {
 	}
 	public String getMood() {
 		return mood;
+	}
+	public int getRating() {
+		return rating;
+	}
+	public String getAlbum() {
+		return album;
 	}
 	// Setters
 	public void setTitle(String title) {
@@ -62,15 +75,32 @@ public class Song {
 		if (Validation.isValidString(mood)) {
 			this.mood = mood;
 		} else {
-			System.out.println("Inavlid mood.");
+			this.mood = "Unlabeled";
 		}
 }
+	public void setRating(int rating) {
+		
+		if (rating >= 0 && rating <= 5) {
+			this.rating = rating;
+		} else {
+			System.out.println("Invalid rating.");
+		}
+	}
+	public void setAlbum(String album) {
+		
+		if (Validation.isValidString(album)) {
+			this.album = album;
+		} else {
+			this.album = "Unknown";
+		}
+	}
 	//toString method
 	@Override
 	public String toString() {
 		return title + " by " + artist
 				+ " | Genre: " + genre
-				+ " | Mood: " + mood;
+				+ " | Mood: " + mood
+				+ " | Rating: " + rating + "/5";
 	}
 }
 

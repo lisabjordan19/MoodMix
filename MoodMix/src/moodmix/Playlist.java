@@ -55,4 +55,8 @@ public class Playlist {
 			addSong(song);
 		}
 	}
+	//Shuffle playlist songs
+	public void shuffle() {
+		Collections.shuffle(songs);
+	}
 }

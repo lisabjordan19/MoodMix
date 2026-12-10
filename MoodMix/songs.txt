@@ -1,7 +1,30 @@
-Iris,The Goo Goo Dolls,Rock,Sad
-360,Charli xcx,Pop,Energetic
-The Hills,The Weeknd,R&B,Dark
-Good Days,SZA,R&B,Chill
-Wildflower,Billie Eilish,Pop,Sad
-Cruel Summer,Taylor Swift,Pop,Romantic
-Lover,Taylor Swift,Pop,Romantic
+"Confident","Justin Bieber","Pop","Chill",5,"Journals"
+"Born to Die","Lana Del Rey","Alternative","Sad",5,"Born to Die"
+"The Hills","The Weeknd","R&B","Chill",4,"Beauty Behind the Madness"
+"Surrender","Suicide","Alternative","Romantic",4,"A Way of Life"
+"BbY WOW","Karol G","Pop","Happy",5,"No Me Arrepiento de Sentir Tanto"
+"White Bone","Drake","Hip-Hop","Sad",4,"HABIBTI"
+"Swangin' on Westheimer","Don Toliver","R&B","Chill",4,"Life of a DON"
+"Bad Guy","Billie Eilish","Pop","Chill",3,"WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?"
+"Fire & Desire","Drake","R&B","Chill",5,"Views"
+"Save Your Tears","The Weeknd","Pop","Energetic",5,"After Hours"
+"Ocean Eyes","Billie Eilish","Pop","Sad",0,"Don't Smile at Me"
+"Vampire","Olivia Rodrigo","Pop","Sad",2,"GUTS"
+"Something in the Orange","Zach Bryan","Country","Sad",1,"American Heartbreak"
+"Drivers License","Olivia Rodrigo","Pop","Sad",5,"SOUR"
+"Kill Bill","SZA","R&B","Dark",4,"SOS"
+"Saturn","SZA","R&B","Chill",5,"LANA"
+"Nights","Frank Ocean","R&B","Chill",5,"Blonde"
+"Thinkin Bout You","Frank Ocean","R&B","Romantic",4,"Channel Orange"
+"Starboy","The Weeknd","Pop","Energetic",3,"Starboy"
+"Call Out My Name","The Weeknd","R&B","Sad",5,"My Dear Melancholy,"
+"No Idea","Don Toliver","Hip-Hop","Chill",4,"Heaven or Hell"
+"Flashing Lights","Kanye West","Hip-Hop","Chill",5,"Graduation"
+"Homecoming","Kanye West","Hip-Hop","Happy",5,"Graduation"
+"Dreams","Fleetwood Mac","Rock","Chill",5,"Rumours"
+"I Miss You","blink-182","Rock","Sad",5,"blink-182"
+"Mr. Brightside","The Killers","Rock","Energetic",3,"Hot Fuss"
+"Sweater Weather","The Neighbourhood","Alternative","Dark",4,"I Love You."
+"Ribs","Lorde","Alternative","Sad",2,"Pure Heroine"
+"Sunflower","Post Malone","Pop","Happy",4,"Hollywood's Bleeding"
+"Yours","Post Malone","Country","Romantic",1,"F-1 Trillion"
