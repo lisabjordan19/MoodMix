@@ -5,9 +5,9 @@ public class MoodClassifierTest {
 	public static void main(String[] args) {
 		
 		Song song1 = new Song ();
-		song1.setTitle("Heartless");
-		song1.setArtist("Kanye West");
-		song1.setAlbum("808s & Heartbreak");
+		song1.setTitle("After Party");
+		song1.setArtist("Don Toliver");
+		song1.setAlbum("Heaven or Hell");
 		
 		Song song2 = new Song();
 		song2.setTitle("I Miss You");
@@ -15,9 +15,9 @@ public class MoodClassifierTest {
 		song2.setAlbum("blink-182");
 		
 		Song song3 = new Song();
-		song3.setTitle("Stronger");
-		song3.setArtist("Kanye West");
-		song3.setAlbum("Graduation");
+		song3.setTitle("Ghost");
+		song3.setArtist("Justin Bieber");
+		song3.setAlbum("Justice");
 		
 		Song song4 = new Song();
 		song4.setTitle("Born to Die");

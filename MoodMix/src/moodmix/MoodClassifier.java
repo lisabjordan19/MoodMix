@@ -25,7 +25,8 @@ public class MoodClassifier {
 		title.contains("heartbreak") ||
 		title.contains("lonely") ||
 		title.contains("miss you") ||
-		title.contains("tears")) {
+		title.contains("tears") ||
+		title.contains("ghost")) {
 		
 		scores.put("Sad", scores.get("Sad") + 5);
 	}
@@ -85,8 +86,7 @@ public class MoodClassifier {
 		
 		scores.put("Romantic", scores.get("Romantic") + 2);
 	}
-	if (artist.equals("kanye west") ||
-		artist.equals("blink-182") ||
+	if (artist.equals("blink-182") ||
 		artist.equals("the killers")) {
 		
 		scores.put("Energetic", scores.get("Energetic") +2);
@@ -112,8 +112,8 @@ public class MoodClassifier {
 		
 		scores.put("Sad", scores.get("Sad") + 3);
 	}
-	if (album.equals("graduation") ||
-		album.equals("yeezus") ||
+	if (album.equals("enema of the state") ||
+		album.equals("take off your pants and jacket") ||
 		album.equals("brat") ||
 		album.equals("hot fuss")) {
 		
