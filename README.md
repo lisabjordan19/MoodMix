@@ -105,21 +105,21 @@ The song title receives the highest weight because it may provide more specific 
 After calculating the scores, the algorithm compares all six categories and returns the mood with the highest score.
 If no matching information is found or multiple moods share the highest score, the song remains Unlabeled.
 Classification Example
-Song: Heartless Artist: Kanye West Album: 808s & Heartbreak
+Song: Ghost Artist: Justin Bieber Album: Justice
 Component
 Mood
 Score
 Song title
-No matching keyword
-0
+Sad
+5
 Artist
-Energetic
+Romantic
 2
 Album
-Sad
-3
+No mathcing association
+0
 Suggested mood: Sad
-The album association outweighs the artist association, resulting in a Sad classification.
+The song title association outweighs the artist association, resulting in a Sad classification.
 This algorithm is based on predefined metadata rules rather than artificial intelligence, machine learning, or audio analysis. Users maintain control over their music library and can manually change any suggested classification.
 Installation and Setup
 Requirements
@@ -142,8 +142,8 @@ The expected column order is:
 Title,Artist,Genre,Mood,Rating,Album
 Example
 Title,Artist,Genre,Mood,Rating,Album
-Heartless,Kanye West,Hip-Hop,Sad,5,808s & Heartbreak
-Stronger,Kanye West,Hip-Hop,Energetic,4,Graduation
+Ghost,Justin Bieber,Pop,Sad,5,Justice
+After Party,Don Toliver,Hip-Hop,Energetic,4,Heaven or Hell
 Ocean Eyes,Billie Eilish,Pop,Sad,5,Dont Smile at Me
 One Dance,Drake,Hip-Hop,,0,Views
 Title, artist, and genre are the required fields. Mood, rating, and album information are optional.
@@ -190,12 +190,12 @@ MoodMix was tested throughout development to evaluate individual components and 
 The mood classification algorithm was independently tested using MoodClassifierTest.java.
 Test Song
 Expected Classification
-Heartless
+Ghost
 Sad
 I Miss You
 Sad
-Stronger
-Energetic
+After Party
+Unlabeled
 Born to Die
 Sad
 Example
