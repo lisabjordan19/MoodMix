@@ -19,7 +19,7 @@
 "Starboy","The Weeknd","Pop","Energetic",3,"Starboy"
 "Call Out My Name","The Weeknd","R&B","Sad",5,"My Dear Melancholy,"
 "No Idea","Don Toliver","Hip-Hop","Chill",4,"Heaven or Hell"
-"West Coast","Lana Del Rey","Alternative","Dark","0","Ultraviolence"
+"West Coast","Lana Del Rey","Alternative","Dark",0,"Ultraviolence"
 "Passionfruit","Drake","Pop","Chill",0,"More Life"
 "Dreams","Fleetwood Mac","Rock","Chill",5,"Rumours"
 "I Miss You","blink-182","Rock","Sad",5,"blink-182"
